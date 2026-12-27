@@ -1,10 +1,10 @@
 cask "kvrocks" do
-  version "2.15.0"
+  version "2.16.0"
 
   arch arm: "aarch64"
   platform = "macos"
 
-  sha256 arm: "36513660df698907be7b63f186e35442a33ef5f8a386d457ce93d5829c79e79a"
+  sha256 arm: "77cdf3e8fff35add580c3385efc1790db00439699e29d862570876717be46e2d"
 
   url "https://github.com/crisp-oss/homebrew-tap/releases/download/kvrocks/kvrocks-#{version}-#{platform}-#{arch}.zip"
   name "kvrocks"
