@@ -1,0 +1,27 @@
+Poll the WAL for replicas every 50ms instead of 2ms, to reduce idle CPU wakeups in development.
+Replicas may lag by up to 50ms after an idle period. Made for Kvrocks 2.16.0.
+
+diff --git a/src/cluster/replication.cc b/src/cluster/replication.cc
+index ca7c414..7f9f11a 100644
+--- a/src/cluster/replication.cc
++++ b/src/cluster/replication.cc
+@@ -110,7 +110,8 @@ void FeedSlaveThread::Join() {
+ }
+ 
+ void FeedSlaveThread::checkLivenessIfNeed() {
+-  if (++interval_ % 1000) return;
++  // Called once per idle pass of 50ms, so this pings the replica every 2 seconds (as upstream: 1000 passes of 2ms)
++  if (++interval_ % 40) return;
+   const auto ping_command = redis::BulkString("ping");
+   auto s = util::SockSend(conn_->GetFD(), ping_command, conn_->GetBufferEvent());
+   if (!s.IsOK()) {
+@@ -180,7 +181,8 @@ void FeedSlaveThread::loop() {
+   // when some seqs might be lost in the middle of the WAL log, so forced to replicate
+   // first batch here to work around this issue instead of waiting for enough batch size.
+   bool is_first_repl_batch = true;
+-  uint32_t yield_microseconds = 2 * 1000;
++  // Upstream polls the WAL every 2ms, which keeps the CPU awake when idle
++  uint32_t yield_microseconds = 50 * 1000;
+   std::string batches_bulk;
+   size_t updates_in_batches = 0;
+   while (!IsStopped()) {

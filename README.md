@@ -32,6 +32,9 @@ brew install git cmake autoconf automake libtool openssl
 git clone https://github.com/apache/kvrocks.git
 git checkout vx.x.x
 
+# Apply our own patches for kvrocks
+git apply /path/to/homebrew-tap/Patches/kvrocks/kvrocks-reduce-idle-polling-cpu.patch
+
 # Build it locally
 ./x.py build
 strip ./build/kvrocks
