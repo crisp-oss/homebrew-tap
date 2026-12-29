@@ -1,10 +1,10 @@
 cask "constellation" do
-  version "1.15.1"
+  version "1.16.0"
 
   arch arm: "aarch64"
   platform = "macos"
 
-  sha256 arm: "d7ce75fd3836ee085b79a885ae9ec2af6e6a858c798fcb5b10da7519bea3846d"
+  sha256 arm: "a88cfc6e6be5205c8272d16d11bf7a0fcdaeddc0147d9ef6c623a8577d4be9f3"
 
   url "https://github.com/crisp-oss/homebrew-tap/releases/download/constellation/constellation-#{version}-#{platform}-#{arch}.zip"
   name "constellation"
