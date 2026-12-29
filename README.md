@@ -61,7 +61,7 @@ _ℹ️ Those instructions are for the Crisp team only. Disregard them if you ar
 
 For all projects that are built and that you wish to release:
 
-1. Create a Zip archive of: `./{project}` with: `zip -r {project}-x.x.x-macos-aarch64.zip ./{project}`
+1. Create a Zip archive of: `./{project}` with: `zip -rj {project}-x.x.x-macos-aarch64.zip ./{project}`
 2. Upload it to: https://github.com/crisp-oss/homebrew-tap/releases/tag/{project}
 3. Update `version` and `sha256` stanzas in: `Casks/{project}.rb`
   * 👉 You can calculate the checksum with: `shasum --algorithm 256 {project}-x.x.x-macos-aarch64.zip`
