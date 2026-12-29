@@ -1,10 +1,10 @@
 cask "vigil" do
-  version "1.28.6"
+  version "1.29.2"
 
   arch arm: "aarch64"
   platform = "macos"
 
-  sha256 arm: "1405a8b1f063ebb62a9710cb83b536b4694771bfdc4707b776873e1451915fca"
+  sha256 arm: "832c951177b4fc3e88cd7fd24e639bb9c27a2e9f4bfb4b7b30f2284bf0af352c"
 
   url "https://github.com/crisp-oss/homebrew-tap/releases/download/vigil/vigil-#{version}-#{platform}-#{arch}.zip"
   name "vigil"
