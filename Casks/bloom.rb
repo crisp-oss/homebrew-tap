@@ -1,10 +1,10 @@
 cask "bloom" do
-  version "1.41.0"
+  version "1.41.1"
 
   arch arm: "aarch64"
   platform = "macos"
 
-  sha256 arm: "4682e436cb0957dd37982012ad7ef2f393331b12a1289680318f3b35644eb246"
+  sha256 arm: "ccb8b85a1a9abcf244136f3d9e81717b9afd9384a6268f7af6fb823906499095"
 
   url "https://github.com/crisp-oss/homebrew-tap/releases/download/bloom/bloom-#{version}-#{platform}-#{arch}.zip"
   name "bloom"
